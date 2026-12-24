@@ -27,29 +27,7 @@ const UserRegister = async(req,res,next)=>{
 }
 
 
-const login = async (req, res, next) => {
-  try {
-    const { email, password } = req.body;
 
-    const user = await userModel.findByCredential(email, password);
-
-    if (!user) {
-      next(new httpError("unable to login", 400));
-    }
-
-    const token = await user.generateAuthToken();
-
-
-    res.status(200).json({
-      success: true,
-      message: "user logged in successfully",
-      user,
-      token,
-    });
-  } catch (error) {
-    return next(new httpError(error.message, 500));
-  }
-};
 const getUserById = async (req, res, next) => {
   try {
     const { id } = req.params;
