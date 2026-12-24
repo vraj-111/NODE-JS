@@ -17,7 +17,6 @@ const UserRegister = async(req,res,next)=>{
 
         await register.save();
 
-        // const register = await User.create({newUser});
 
         res.status(201).json({success:true,message:"User Data added successfully",register})
 
